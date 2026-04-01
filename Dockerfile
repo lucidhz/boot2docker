@@ -44,7 +44,7 @@ RUN echo 'progress = dot:giga' >> ~/.wgetrc; \
 WORKDIR /rootfs
 
 # updated via "update.sh"
-ENV TCL_MIRRORS http://distro.ibiblio.org/tinycorelinux http://repo.tinycorelinux.net
+ENV TCL_MIRRORS https://distro.ibiblio.org/tinycorelinux https://repo.tinycorelinux.net
 ENV TCL_MAJOR 16.x
 ENV TCL_VERSION 16.2
 
@@ -261,7 +261,7 @@ RUN tcl-tce-load \
 		nano file \
 		xfsprogs \
 		haveged
-		#qemu-common
+#qemu-common
 
 # bash-completion puts auto-load in /usr/local/etc/profile.d instead of /etc/profile.d
 # (this one-liner is the same as the loop at the end of /etc/profile with an adjusted search path)
@@ -276,9 +276,9 @@ RUN make -C /usr/src/linux INSTALL_HDR_PATH=/usr/local headers_install
 
 # http://download.virtualbox.org/virtualbox/
 # updated via "update.sh"
-ENV VBOX_VERSION 7.2.6
+ENV VBOX_VERSION 7.2.4
 # https://www.virtualbox.org/download/hashes/$VBOX_VERSION/SHA256SUMS
-ENV VBOX_SHA256 740e9a729c944180a165188fd426f9a2e1a2581d654402a1b856f9755a1ffc97
+ENV VBOX_SHA256 66fa60b041fcda5d8b2ed22ba91bfafafaa3a5ff05c7d8ba01fbbe639669e153
 # (VBoxGuestAdditions_X.Y.Z.iso SHA256, for verification)
 
 RUN wget -O /vbox.iso "https://download.virtualbox.org/virtualbox/$VBOX_VERSION/VBoxGuestAdditions_$VBOX_VERSION.iso"; \
@@ -304,7 +304,7 @@ RUN make -C /usr/src/vbox/amd64/src/vboxguest -j "$(nproc)" \
 # TCL includes VMware's open-vm-tools 10.2.0.1608+ (no reason to compile that ourselves)
 RUN set -x;tcl-tce-load open-vm-tools; \
 	tcl-chroot vmhgfs-fuse --version; 
-	#tcl-chroot vmtoolsd --version
+#tcl-chroot vmtoolsd --version
 
 ENV PARALLELS_VERSION 18.2.0-53488
 
@@ -352,7 +352,7 @@ RUN tcl-chroot depmod "$(< /usr/src/linux/include/config/kernel.release)"
 RUN echo 'cgroup2 /sys/fs/cgroup cgroup2 rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot 0 0' \
 	>> etc/fstab
 
-ENV DOCKER_VERSION 28.5.2
+ENV DOCKER_VERSION 29.3.1
 
 # Get the Docker binaries with version that matches our 
 

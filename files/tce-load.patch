@@ -7,7 +7,7 @@ diff --git a/usr/bin/tce-load b/usr/bin/tce-load
 index 1378b90..fea2aa8 100755
 --- a/usr/bin/tce-load
 +++ b/usr/bin/tce-load
-@@ -81,15 +81,15 @@ fetch_app() {
+@@ -82,15 +82,15 @@ fetch_app() {
  
  copyInstall() {
  	[ -d /mnt/test ] || sudo /bin/mkdir -p /mnt/test
