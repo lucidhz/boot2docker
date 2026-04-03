@@ -44,13 +44,13 @@ RUN echo 'progress = dot:giga' >> ~/.wgetrc; \
 WORKDIR /rootfs
 
 # updated via "update.sh"
-ENV TCL_MIRRORS https://distro.ibiblio.org/tinycorelinux https://repo.tinycorelinux.net
-ENV TCL_MAJOR 16.x
-ENV TCL_VERSION 16.2
+ENV TCL_MIRRORS https://mirrors.aliyun.com/tinycorelinux https://distro.ibiblio.org/tinycorelinux https://repo.tinycorelinux.net
+ENV TCL_MAJOR 17.x
+ENV TCL_VERSION 17.0
 
 # http://distro.ibiblio.org/tinycorelinux/16.x/x86_64/release/distribution_files/rootfs64.gz.md5.txt
 # TODO updated via "update.sh"
-ENV TCL_ROOTFS="rootfs64.gz" TCL_ROOTFS_MD5="6248a15427895b2fe9bcd47670162b2e"
+ENV TCL_ROOTFS="rootfs64.gz" TCL_ROOTFS_MD5="937e35270d61ca7f9c4290de9c1a8a33"
 
 COPY files/tce-load.patch files/udhcpc.patch /tcl-patches/
 
@@ -91,6 +91,7 @@ RUN for mirror in $TCL_MIRRORS; do \
 		echo 'nameserver 8.8.4.4'; \
 	} > etc/resolv.conf; \
 	cp etc/resolv.conf etc/resolv.conf.b2d; \
+	echo https://mirrors.aliyun.com/tinycorelinux/ > opt/tcemirror; \
 	{ \
 		echo '#!/usr/bin/env bash'; \
 		echo 'set -Eeuo pipefail'; \
@@ -181,7 +182,7 @@ RUN tcl-tce-load bash; \
 	[ "$PS1" = '\[\e[1;32m\]\u@\h\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ ' ]
 
 # updated via "update.sh"
-ENV LINUX_VERSION 6.12.79
+ENV LINUX_VERSION 6.18.21
 
 RUN wget -O /linux.tar.xz "https://cdn.kernel.org/pub/linux/kernel/v${LINUX_VERSION%%.*}.x/linux-${LINUX_VERSION}.tar.xz"; \
 	wget -O /linux.tar.sign "https://cdn.kernel.org/pub/linux/kernel/v${LINUX_VERSION%%.*}.x/linux-${LINUX_VERSION}.tar.sign"; \
@@ -276,9 +277,9 @@ RUN make -C /usr/src/linux INSTALL_HDR_PATH=/usr/local headers_install
 
 # http://download.virtualbox.org/virtualbox/
 # updated via "update.sh"
-ENV VBOX_VERSION 7.2.4
+ENV VBOX_VERSION 7.2.6
 # https://www.virtualbox.org/download/hashes/$VBOX_VERSION/SHA256SUMS
-ENV VBOX_SHA256 66fa60b041fcda5d8b2ed22ba91bfafafaa3a5ff05c7d8ba01fbbe639669e153
+ENV VBOX_SHA256 740e9a729c944180a165188fd426f9a2e1a2581d654402a1b856f9755a1ffc97
 # (VBoxGuestAdditions_X.Y.Z.iso SHA256, for verification)
 
 RUN wget -O /vbox.iso "https://download.virtualbox.org/virtualbox/$VBOX_VERSION/VBoxGuestAdditions_$VBOX_VERSION.iso"; \
